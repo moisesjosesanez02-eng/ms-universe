@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport"
       content="width=device-width, initial-scale=1.0">
@@ -17,9 +18,7 @@
     --muted: #a8a7b4;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 [hidden] {
     display: none !important;
@@ -36,9 +35,7 @@ button, input, textarea {
     font: inherit;
 }
 
-button {
-    cursor: pointer;
-}
+button { cursor: pointer; }
 
 button:disabled {
     opacity: .5;
@@ -48,7 +45,7 @@ button:disabled {
 .logo {
     width: 180px;
     height: 100px;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .login-container {
@@ -126,13 +123,9 @@ textarea {
     font-size: 14px;
 }
 
-.error {
-    color: #ff9191;
-}
+.error { color: #ff9191; }
 
-.success {
-    color: #92e5b8;
-}
+.success { color: #92e5b8; }
 
 header {
     border-bottom: 1px solid var(--border);
@@ -180,26 +173,82 @@ a {
     margin-top: 15px;
 }
 
-.panel {
-    margin-top: 20px;
-}
+.panel { margin-top: 20px; }
 
-.colors {
+.colors, .media-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 15px;
+    gap: 20px;
 }
 
-@media (max-width: 600px) {
-    .statistics {
+.media-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.media-preview {
+    width: 100%;
+    height: 180px;
+    border-radius: 9px;
+    background: #101016;
+    border: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.media-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.banner-preview img {
+    object-fit: cover;
+}
+
+small {
+    color: var(--muted);
+    display: block;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+input[type="file"] {
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+    background: var(--accent);
+    color: #101016;
+    border: none;
+    border-radius: 6px;
+    padding: 9px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+@media (max-width: 650px) {
+
+    .statistics,
+    .media-grid,
+    .colors {
         grid-template-columns: 1fr;
     }
 
     header {
         flex-wrap: wrap;
     }
+
+    .panel {
+        padding: 18px;
+    }
 }
 </style>
+
 </head>
 
 <body>
@@ -218,12 +267,14 @@ a {
     <form id="loginForm">
 
         <label for="email">Correo electrónico</label>
+
         <input id="email"
                type="email"
                autocomplete="username"
                required>
 
         <label for="password">Contraseña</label>
+
         <input id="password"
                type="password"
                autocomplete="current-password"
@@ -252,7 +303,8 @@ a {
 
     <header>
 
-        <img src="assets/logo.png"
+        <img id="adminLogo"
+             src="assets/logo.png"
              class="logo"
              alt="MS Universe">
 
@@ -290,11 +342,11 @@ a {
 
         </div>
 
-        <section class="panel">
+        <form id="settingsForm">
 
-            <h2>Identidad de la plataforma</h2>
+            <section class="panel">
 
-            <form id="settingsForm">
+                <h2>Identidad de la plataforma</h2>
 
                 <label for="siteName">
                     Nombre de la plataforma
@@ -303,6 +355,7 @@ a {
                 <input id="siteName" required>
 
                 <label for="slogan">Eslogan</label>
+
                 <input id="slogan" required>
 
                 <label for="description">
@@ -314,6 +367,7 @@ a {
                 <div class="colors">
 
                     <div>
+
                         <label for="primaryColor">
                             Color principal
                         </label>
@@ -321,9 +375,11 @@ a {
                         <input id="primaryColor"
                                type="color"
                                value="#aaa0ff">
+
                     </div>
 
                     <div>
+
                         <label for="backgroundColor">
                             Color de fondo
                         </label>
@@ -331,11 +387,97 @@ a {
                         <input id="backgroundColor"
                                type="color"
                                value="#101016">
+
                     </div>
 
                 </div>
 
-                <br>
+            </section>
+
+            <section class="panel">
+
+                <h2>Imágenes de la plataforma</h2>
+
+                <p>
+                    Personaliza el logotipo y la imagen
+                    de portada de MS Universe.
+                </p>
+
+                <div class="media-grid">
+
+                    <div class="media-card">
+
+                        <h3>Logotipo</h3>
+
+                        <div class="media-preview">
+
+                            <img id="logoPreview"
+                                 src="assets/logo.png"
+                                 alt="Vista previa del logotipo">
+
+                        </div>
+
+                        <label for="logoFile">
+                            Seleccionar logotipo
+                        </label>
+
+                        <input id="logoFile"
+                               type="file"
+                               accept="image/png,image/jpeg,image/webp">
+
+                        <small>
+                            PNG, JPG o WebP.
+                            Preferiblemente PNG transparente.
+                            Máximo 10 MB.
+                        </small>
+
+                        <br>
+
+                        <button id="resetLogo"
+                                class="secondary"
+                                type="button">
+                            Restaurar original
+                        </button>
+
+                    </div>
+
+                    <div class="media-card">
+
+                        <h3>Banner principal</h3>
+
+                        <div class="media-preview banner-preview">
+
+                            <img id="bannerPreview"
+                                 src="assets/universe.png"
+                                 alt="Vista previa del banner">
+
+                        </div>
+
+                        <label for="bannerFile">
+                            Seleccionar banner
+                        </label>
+
+                        <input id="bannerFile"
+                               type="file"
+                               accept="image/png,image/jpeg,image/webp">
+
+                        <small>
+                            PNG, JPG o WebP.
+                            Recomendado: formato horizontal.
+                            Máximo 10 MB.
+                        </small>
+
+                        <br>
+
+                        <button id="resetBanner"
+                                class="secondary"
+                                type="button">
+                            Restaurar original
+                        </button>
+
+                    </div>
+
+                </div>
 
                 <button id="saveButton"
                         class="primary"
@@ -344,13 +486,15 @@ a {
                     Guardar configuración
                 </button>
 
-            </form>
+                <div id="settingsMessage"
+                     class="message"
+                     role="status"></div>
 
-            <div id="settingsMessage"
-                 class="message"
-                 role="status"></div>
+            </section>
 
-        </section>
+        </form>
+
+        <br>
 
         <a href="index.html">Ver sitio web</a>
 
@@ -359,23 +503,50 @@ a {
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script src="config.js"></script>
 
 <script>
+
 const $ = id => document.getElementById(id);
+
+const BUCKET = "ms-public-assets";
+
+const MAX_SIZE = 10 * 1024 * 1024;
+
+const imageTypes = {
+    "image/png": "png",
+    "image/jpeg": "jpg",
+    "image/webp": "webp"
+};
+
 let client;
+let settings = {};
+let temporaryPreviews = {};
+
+const resetImages = {
+    logo: false,
+    banner: false
+};
 
 function message(id, text, type = "") {
+
     $(id).textContent = text;
     $(id).className = "message " + type;
+
 }
 
 function showLogin(text = "") {
+
     $("admin").hidden = true;
     $("login").hidden = false;
+
     $("password").value = "";
+
     $("loginButton").disabled = !client;
+
     message("loginMessage", text);
+
 }
 
 async function verifyAdmin() {
@@ -384,14 +555,17 @@ async function verifyAdmin() {
         await client.auth.getUser();
 
     if (error || !data.user) {
+
         showLogin();
         return false;
+
     }
 
     const result =
         await client.rpc("is_admin");
 
     if (result.error || result.data !== true) {
+
         await client.auth.signOut();
 
         showLogin(
@@ -399,6 +573,7 @@ async function verifyAdmin() {
         );
 
         return false;
+
     }
 
     $("adminEmail").textContent =
@@ -410,6 +585,65 @@ async function verifyAdmin() {
     await loadDashboard();
 
     return true;
+
+}
+
+function useImage(previewId, url) {
+
+    if (temporaryPreviews[previewId]) {
+
+        URL.revokeObjectURL(
+            temporaryPreviews[previewId]
+        );
+
+        delete temporaryPreviews[previewId];
+
+    }
+
+    $(previewId).src = url;
+
+}
+
+function applySettings(data) {
+
+    settings = data;
+
+    $("siteName").value = data.site_name;
+
+    $("slogan").value = data.slogan;
+
+    $("description").value =
+        data.description || "";
+
+    $("primaryColor").value =
+        data.primary_color || "#aaa0ff";
+
+    $("backgroundColor").value =
+        data.background_color || "#101016";
+
+    useImage(
+        "logoPreview",
+        data.logo_url || "assets/logo.png"
+    );
+
+    useImage(
+        "bannerPreview",
+        data.hero_image_url || "assets/universe.png"
+    );
+
+    $("adminLogo").src =
+        data.logo_url || "assets/logo.png";
+
+    $("logoFile").value = "";
+
+    $("bannerFile").value = "";
+
+    resetImages.logo = false;
+
+    resetImages.banner = false;
+
+    $("saveButton").disabled = false;
+
 }
 
 async function loadDashboard() {
@@ -421,6 +655,7 @@ async function loadDashboard() {
     ];
 
     await Promise.all(
+
         tables.map(async ([table, element]) => {
 
             const { count, error } =
@@ -433,7 +668,9 @@ async function loadDashboard() {
 
             $(element).textContent =
                 error ? "—" : count;
+
         })
+
     );
 
     const { data, error } =
@@ -444,25 +681,182 @@ async function loadDashboard() {
             .single();
 
     if (error) {
+
         message(
             "settingsMessage",
             "No se pudo cargar la configuración.",
             "error"
         );
+
         return;
+
     }
 
-    $("siteName").value = data.site_name;
-    $("slogan").value = data.slogan;
-    $("description").value = data.description || "";
+    applySettings(data);
 
-    $("primaryColor").value =
-        data.primary_color || "#aaa0ff";
+}
 
-    $("backgroundColor").value =
-        data.background_color || "#101016";
+function validateImage(file) {
 
-    $("saveButton").disabled = false;
+    if (!file) return;
+
+    if (!imageTypes[file.type]) {
+
+        throw new Error(
+            "Formato no permitido. Usa PNG, JPG o WebP."
+        );
+
+    }
+
+    if (file.size > MAX_SIZE) {
+
+        throw new Error(
+            "La imagen supera los 10 MB permitidos."
+        );
+
+    }
+
+}
+
+function previewFile(inputId, previewId, type) {
+
+    const file = $(inputId).files[0];
+
+    if (!file) return;
+
+    try {
+
+        validateImage(file);
+
+        resetImages[type] = false;
+
+        if (temporaryPreviews[previewId]) {
+
+            URL.revokeObjectURL(
+                temporaryPreviews[previewId]
+            );
+
+        }
+
+        const url = URL.createObjectURL(file);
+
+        temporaryPreviews[previewId] = url;
+
+        $(previewId).src = url;
+
+        message(
+            "settingsMessage",
+            "Imagen seleccionada. Pulsa Guardar configuración para publicarla."
+        );
+
+    } catch (error) {
+
+        $(inputId).value = "";
+
+        useImage(
+            previewId,
+            type === "logo"
+                ? settings.logo_url || "assets/logo.png"
+                : settings.hero_image_url || "assets/universe.png"
+        );
+
+        message(
+            "settingsMessage",
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+$("logoFile").addEventListener("change", () => {
+
+    previewFile(
+        "logoFile",
+        "logoPreview",
+        "logo"
+    );
+
+});
+
+$("bannerFile").addEventListener("change", () => {
+
+    previewFile(
+        "bannerFile",
+        "bannerPreview",
+        "banner"
+    );
+
+});
+
+$("resetLogo").addEventListener("click", () => {
+
+    $("logoFile").value = "";
+
+    resetImages.logo = true;
+
+    useImage(
+        "logoPreview",
+        "assets/logo.png"
+    );
+
+    message(
+        "settingsMessage",
+        "Se restaurará el logotipo original al guardar."
+    );
+
+});
+
+$("resetBanner").addEventListener("click", () => {
+
+    $("bannerFile").value = "";
+
+    resetImages.banner = true;
+
+    useImage(
+        "bannerPreview",
+        "assets/universe.png"
+    );
+
+    message(
+        "settingsMessage",
+        "Se restaurará el banner original al guardar."
+    );
+
+});
+
+async function uploadImage(file, folder) {
+
+    validateImage(file);
+
+    const extension = imageTypes[file.type];
+
+    const path =
+        folder + "/" +
+        crypto.randomUUID() +
+        "." + extension;
+
+    const { data, error } =
+        await client
+            .storage
+            .from(BUCKET)
+            .upload(path, file, {
+                cacheControl: "3600",
+                contentType: file.type,
+                upsert: false
+            });
+
+    if (error) throw error;
+
+    const result =
+        client
+            .storage
+            .from(BUCKET)
+            .getPublicUrl(data.path);
+
+    return result.data.publicUrl;
+
 }
 
 $("loginForm").addEventListener(
@@ -489,26 +883,35 @@ $("loginForm").addEventListener(
                 });
 
             if (error) {
+
                 message(
                     "loginMessage",
-                    "No fue posible iniciar sesión. Revisa tus credenciales.",
+                    "Revisa tus credenciales.",
                     "error"
                 );
+
                 return;
+
             }
 
             $("password").value = "";
+
             await verifyAdmin();
 
         } catch (error) {
+
             message(
                 "loginMessage",
                 "Error de conexión.",
                 "error"
             );
+
         } finally {
+
             $("loginButton").disabled = false;
+
         }
+
     }
 );
 
@@ -520,24 +923,89 @@ $("settingsForm").addEventListener(
 
         $("saveButton").disabled = true;
 
+        $("saveButton").textContent =
+            "Guardando cambios...";
+
+        const fileLogo = $("logoFile").files[0];
+
+        const fileBanner = $("bannerFile").files[0];
+
         try {
 
-            const { error } =
+            validateImage(fileLogo);
+            validateImage(fileBanner);
+
+            let logoUrl = resetImages.logo
+                ? null
+                : settings.logo_url;
+
+            let bannerUrl = resetImages.banner
+                ? null
+                : settings.hero_image_url;
+
+            if (fileLogo) {
+
+                message(
+                    "settingsMessage",
+                    "Subiendo logotipo..."
+                );
+
+                logoUrl = await uploadImage(
+                    fileLogo,
+                    "branding/logos"
+                );
+
+            }
+
+            if (fileBanner) {
+
+                message(
+                    "settingsMessage",
+                    "Subiendo banner..."
+                );
+
+                bannerUrl = await uploadImage(
+                    fileBanner,
+                    "branding/banners"
+                );
+
+            }
+
+            const { data, error } =
                 await client
                     .from("site_settings")
                     .update({
-                        site_name: $("siteName").value.trim(),
-                        slogan: $("slogan").value.trim(),
-                        description: $("description").value,
-                        primary_color: $("primaryColor").value,
-                        background_color: $("backgroundColor").value,
-                        updated_at: new Date().toISOString()
+
+                        site_name:
+                            $("siteName").value.trim(),
+
+                        slogan:
+                            $("slogan").value.trim(),
+
+                        description:
+                            $("description").value,
+
+                        primary_color:
+                            $("primaryColor").value,
+
+                        background_color:
+                            $("backgroundColor").value,
+
+                        logo_url: logoUrl,
+
+                        hero_image_url: bannerUrl,
+
+                        updated_at:
+                            new Date().toISOString()
+
                     })
                     .eq("id", 1)
-                    .select("id")
+                    .select("*")
                     .single();
 
             if (error) throw error;
+
+            applySettings(data);
 
             message(
                 "settingsMessage",
@@ -546,14 +1014,22 @@ $("settingsForm").addEventListener(
             );
 
         } catch (error) {
+
             message(
                 "settingsMessage",
-                "No fue posible guardar los cambios.",
+                "No se pudo guardar: " + error.message,
                 "error"
             );
+
         } finally {
+
             $("saveButton").disabled = false;
+
+            $("saveButton").textContent =
+                "Guardar configuración";
+
         }
+
     }
 );
 
@@ -565,11 +1041,15 @@ $("logoutButton").addEventListener(
             await client.auth.signOut();
 
         if (error) {
+
             alert("No se pudo cerrar la sesión.");
+
             return;
+
         }
 
         showLogin("Sesión cerrada correctamente.");
+
     }
 );
 
@@ -577,12 +1057,18 @@ async function initialize() {
 
     try {
 
-        if (!window.MS_CONFIG ||
+        if (
+            !window.MS_CONFIG ||
             !window.supabase ||
             !MS_CONFIG.supabaseKey.startsWith(
                 "sb_publishable_"
-            )) {
-            throw new Error("Configuración incompleta");
+            )
+        ) {
+
+            throw new Error(
+                "Configuración incompleta"
+            );
+
         }
 
         client = window.supabase.createClient(
@@ -596,9 +1082,13 @@ async function initialize() {
         if (error) throw error;
 
         if (data.session) {
+
             await verifyAdmin();
+
         } else {
+
             showLogin();
+
         }
 
     } catch (error) {
@@ -608,10 +1098,13 @@ async function initialize() {
             "No se pudo establecer la conexión. Revisa config.js.",
             "error"
         );
+
     }
+
 }
 
 initialize();
+
 </script>
 
 </body>
