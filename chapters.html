@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de capítulos | MS Universe</title>
+
+<style>
+:root {
+    --bg: #111117;
+    --panel: #191922;
+    --border: #343440;
+    --accent: #ada0ff;
+    --text: #f5f4fa;
+    --muted: #aeacbc;
+    --success: #75e6ad;
+    --error: #ff9696;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+    border-bottom: 1px solid var(--border);
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+header img {
+    width: 120px;
+    height: 55px;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+main {
+    max-width: 1260px;
+    margin: auto;
+    padding: 35px 20px 70px;
+}
+
+h1 {
+    font-size: 34px;
+    margin: 0 0 12px;
+}
+
+h2 {
+    margin: 0 0 20px;
+    font-size: 24px;
+}
+
+p {
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+    margin-top: 28px;
+    align-items: start;
+}
+
+.panel {
+    padding: 25px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+label {
+    display: block;
+    margin: 20px 0 8px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+input[type="file"] {
+    padding: 12px;
+}
+
+button {
+    border: 0;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #101017;
+    padding: 13px 20px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.12);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.full {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.small {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.chapter-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+}
+
+.chapter-item:last-child {
+    border-bottom: 0;
+}
+
+.chapter-item strong {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.tag {
+    color: var(--accent);
+    font-size: 12px;
+    background: #302947;
+    padding: 5px 8px;
+    border-radius: 5px;
+}
+
+progress {
+    width: 100%;
+    height: 12px;
+    accent-color: var(--accent);
+    margin-top: 15px;
+}
+
+.status {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.success { color: var(--success); }
+.error { color: var(--error); }
+
+.viewer {
+    text-align: center;
+    background: #0c0c10;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.viewer img {
+    display: block;
+    max-width: 100%;
+    max-height: 850px;
+    object-fit: contain;
+    margin: auto;
+}
+
+.reader-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+@media(max-width: 800px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 25px 15px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">
+        <img src="assets/logo.png" alt="MS Universe"
+             onerror="this.src='logo.png'; this.onerror=null">
+    </a>
+
+    <nav>
+        <a href="admin.html">Administración</a>
+        <a href="editorial.html">Gestión editorial</a>
+        <a href="index.html">Ver sitio web</a>
+    </nav>
+</header>
+
+<main>
+    <h1>Gestión de capítulos</h1>
+    <p>Organiza, convierte y previsualiza los capítulos de MS Universe.</p>
+
+    <div id="access" class="panel">
+        Verificando acceso administrativo...
+    </div>
+
+    <section id="workspace" hidden>
+
+        <div class="panel">
+            <label for="comic">Seleccionar cómic</label>
+            <select id="comic">
+                <option value="">Selecciona una obra</option>
+            </select>
+        </div>
+
+        <div class="layout">
+
+            <div>
+                <div class="panel">
+                    <h2>Nuevo capítulo</h2>
+
+                    <form id="chapterForm">
+                        <label for="number">Número de capítulo</label>
+                        <input type="number" id="number"
+                               value="1" min="1" step="1" required>
+
+                        <label for="title">Título del capítulo</label>
+                        <input type="text" id="title"
+                               placeholder="Ej. El comienzo"
+                               maxlength="200" required>
+
+                        <label for="pdf">Archivo PDF</label>
+                        <input type="file" id="pdf"
+                               accept=".pdf,application/pdf" required>
+
+                        <p class="small">
+                            Máximo 50 MB. El PDF original se conservará
+                            en almacenamiento privado.
+                        </p>
+
+                        <p class="small">
+                            Las páginas serán convertidas en imágenes
+                            optimizadas para lectura digital.
+                        </p>
+
+                        <button id="save" class="full" type="submit">
+                            Convertir y guardar capítulo
+                        </button>
+
+                        <progress id="progress"
+                                  value="0" max="100" hidden></progress>
+
+                        <div id="message" class="status"
+                             role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+
+            <div>
+                <div class="panel">
+                    <h2>Capítulos registrados</h2>
+
+                    <div id="chapterList">
+                        Selecciona un cómic para comenzar.
+                    </div>
+                </div>
+
+                <div id="previewPanel" class="panel" hidden>
+                    <h2 id="previewTitle">Vista previa</h2>
+
+                    <div class="viewer">
+                        <img id="pageImage" alt="Página del cómic">
+                    </div>
+
+                    <div class="reader-controls">
+                        <button type="button" class="secondary" id="previous">
+                            Anterior
+                        </button>
+
+                        <span id="pageCounter">0 / 0</span>
+
+                        <button type="button" class="secondary" id="next">
+                            Siguiente
+                        </button>
+                    </div>
+
+                    <p id="previewMessage" class="small"
+                       role="status"></p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<script type="module">
+
+const $ = id => document.getElementById(id);
+
+const ORIGINAL_BUCKET = "ms-chapter-originals";
+const PAGES_BUCKET = "ms-chapter-pages";
+
+const PDF_BASE =
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/";
+
+let db;
+let busy = false;
+let pages = [];
+let pageIndex = 0;
+let imageURL = null;
+let previewRequest = 0;
+let listRequest = 0;
+
+function message(text, type = "") {
+    $("message").textContent = text;
+    $("message").className = "status " + type;
+}
+
+function check(result) {
+    if (result.error) {
+        throw new Error(result.error.message);
+    }
+    return result.data;
+}
+
+function setBusy(value) {
+    busy = value;
+
+    ["save", "comic", "number", "title", "pdf"].forEach(id => {
+        $(id).disabled = value;
+    });
+
+    $("save").textContent = value
+        ? "Procesando capítulo..."
+        : "Convertir y guardar capítulo";
+
+    $("chapterList").querySelectorAll("button").forEach(button => {
+        button.disabled = value;
+    });
+}
+
+function revokeImage() {
+    if (imageURL) {
+        URL.revokeObjectURL(imageURL);
+        imageURL = null;
+    }
+    $("pageImage").removeAttribute("src");
+}
+
+function resetPreview() {
+    previewRequest++;
+    revokeImage();
+    pages = [];
+    pageIndex = 0;
+    $("previewPanel").hidden = true;
+}
+
+async function initialize() {
+    try {
+        if (!window.MS_CONFIG || !window.supabase) {
+            throw new Error("No se pudo cargar la configuración de Supabase.");
+        }
+
+        db = window.supabase.createClient(
+            window.MS_CONFIG.supabaseUrl,
+            window.MS_CONFIG.supabaseKey
+        );
+
+        const auth = check(await db.auth.getUser());
+
+        if (!auth.user) {
+            throw new Error("Debes iniciar sesión como administrador.");
+        }
+
+        const isAdmin = check(await db.rpc("is_admin"));
+
+        if (isAdmin !== true) {
+            throw new Error("Tu cuenta no tiene permisos administrativos.");
+        }
+
+        const comics = check(
+            await db.from("comics")
+                .select("id,title")
+                .order("title")
+        );
+
+        for (const comic of comics) {
+            const option = document.createElement("option");
+            option.value = comic.id;
+            option.textContent = comic.title;
+            $("comic").appendChild(option);
+        }
+
+        $("access").hidden = true;
+        $("workspace").hidden = false;
+
+        if (comics.length === 1) {
+            $("comic").value = comics[0].id;
+            await loadChapters();
+        }
+
+    } catch (error) {
+        $("access").textContent = error.message + " ";
+
+        const link = document.createElement("a");
+        link.href = "admin.html";
+        link.textContent = "Ir a administración";
+        $("access").appendChild(link);
+    }
+}
+
+async function loadChapters() {
+    const request = ++listRequest;
+    const comicId = $("comic").value;
+
+    resetPreview();
+    $("chapterList").textContent = "Cargando capítulos...";
+
+    if (!comicId) {
+        $("chapterList").textContent =
+            "Selecciona un cómic para comenzar.";
+        return;
+    }
+
+    const records = check(
+        await db.from("chapters")
+            .select("id,title,chapter_number,status")
+            .eq("comic_id", comicId)
+            .order("chapter_number")
+    );
+
+    if (request !== listRequest) return;
+
+    $("chapterList").replaceChildren();
+
+    if (!records.length) {
+        $("chapterList").textContent =
+            "Todavía no hay capítulos registrados.";
+        $("number").value = 1;
+        return;
+    }
+
+    $("number").value =
+        Math.max(...records.map(item => item.chapter_number)) + 1;
+
+    for (const chapter of records) {
+        const row = document.createElement("div");
+        row.className = "chapter-item";
+
+        const details = document.createElement("div");
+
+        const title = document.createElement("strong");
+        title.textContent =
+            `Capítulo ${chapter.chapter_number} · ${chapter.title}`;
+
+        const status = document.createElement("span");
+        status.className = "tag";
+        status.textContent = chapter.status === "draft"
+            ? "Borrador"
+            : chapter.status === "published"
+                ? "Publicado"
+                : chapter.status;
+
+        details.append(title, status);
+
+        const button = document.createElement("button");
+        button.className = "secondary";
+        button.textContent = "Previsualizar";
+        button.disabled = busy;
+
+        button.addEventListener("click", async () => {
+            try {
+                await openPreview(chapter.id, chapter.title);
+            } catch (error) {
+                $("previewMessage").textContent = error.message;
+            }
+        });
+
+        row.append(details, button);
+        $("chapterList").appendChild(row);
+    }
+}
+
+function canvasToBlob(canvas) {
+    return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+            if (blob) {
+                resolve(blob);
+            } else {
+                reject(new Error("No fue posible convertir una página."));
+            }
+        }, "image/webp", 0.94);
+    });
+}
+
+async function removeFiles(bucket, paths) {
+    for (let i = 0; i < paths.length; i += 50) {
+        check(
+            await db.storage.from(bucket)
+                .remove(paths.slice(i, i + 50))
+        );
+    }
+}
+
+$("chapterForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (busy) return;
+
+    const comicId = $("comic").value;
+    const title = $("title").value.trim();
+    const number = Number($("number").value);
+    const file = $("pdf").files[0];
+
+    if (!comicId || !title || !Number.isInteger(number) || number < 1 || !file) {
+        message("Completa todos los campos.", "error");
+        return;
+    }
+
+    if (!file.name.toLowerCase().endsWith(".pdf")) {
+        message("Selecciona un PDF válido.", "error");
+        return;
+    }
+
+    if (file.size > 50 * 1024 * 1024) {
+        message("El PDF supera los 50 MB.", "error");
+        return;
+    }
+
+    setBusy(true);
+    resetPreview();
+
+    $("progress").hidden = false;
+    $("progress").value = 0;
+
+    const chapterId = crypto.randomUUID();
+    const originalPath = `${chapterId}/original.pdf`;
+
+    const attemptedPages = [];
+    let attemptedInsert = false;
+    let attemptedOriginal = false;
+    let pdfDocument = null;
+    let saved = false;
+
+    try {
+        message("Comprobando el PDF...");
+
+        const existing = check(
+            await db.from("chapters")
+                .select("id")
+                .eq("comic_id", comicId)
+                .eq("chapter_number", number)
+                .limit(1)
+        );
+
+        if (existing.length) {
+            throw new Error("Ese número de capítulo ya existe.");
+        }
+
+        const pdfjs = await import(
+            PDF_BASE + "legacy/build/pdf.mjs"
+        );
+
+        pdfjs.GlobalWorkerOptions.workerSrc =
+            PDF_BASE + "legacy/build/pdf.worker.mjs";
+
+        pdfDocument = await pdfjs.getDocument({
+            data: new Uint8Array(await file.arrayBuffer()),
+            cMapUrl: PDF_BASE + "cmaps/",
+            cMapPacked: true,
+            standardFontDataUrl: PDF_BASE + "standard_fonts/",
+            wasmUrl: PDF_BASE + "wasm/",
+            isEvalSupported: false
+        }).promise;
+
+        if (!pdfDocument.numPages) {
+            throw new Error("El PDF no contiene páginas.");
+        }
+
+        message(`PDF válido: ${pdfDocument.numPages} páginas.`);
+
+        attemptedInsert = true;
+
+        check(
+            await db.from("chapters").insert({
+                id: chapterId,
+                comic_id: comicId,
+                title: title,
+                chapter_number: number,
+                status: "draft"
+            })
+        );
+
+        message("Subiendo PDF original al almacenamiento privado...");
+
+        attemptedOriginal = true;
+
+        check(
+            await db.storage.from(ORIGINAL_BUCKET)
+                .upload(originalPath, file, {
+                    contentType: "application/pdf",
+                    cacheControl: "0",
+                    upsert: false
+                })
+        );
+
+        for (let i = 1; i <= pdfDocument.numPages; i++) {
+
+            message(
+                `Convirtiendo página ${i} de ${pdfDocument.numPages}...`
+            );
+
+            const page = await pdfDocument.getPage(i);
+
+            const baseViewport = page.getViewport({ scale: 1 });
+
+            const scale = 2400 / Math.max(
+                baseViewport.width,
+                baseViewport.height
+            );
+
+            const viewport = page.getViewport({ scale });
+
+            const canvas = document.createElement("canvas");
+
+            canvas.width = Math.ceil(viewport.width);
+            canvas.height = Math.ceil(viewport.height);
+
+            try {
+                await page.render({
+                    canvas,
+                    viewport,
+                    background: "#ffffff"
+                }).promise;
+
+                const image = await canvasToBlob(canvas);
+
+                const extension =
+                    image.type === "image/webp" ? "webp" :
+                    image.type === "image/jpeg" ? "jpg" : "png";
+
+                const path =
+                    `${chapterId}/${String(i).padStart(4, "0")}.${extension}`;
+
+                attemptedPages.push(path);
+
+                message(
+                    `Guardando página ${i} de ${pdfDocument.numPages}...`
+                );
+
+                check(
+                    await db.storage.from(PAGES_BUCKET)
+                        .upload(path, image, {
+                            contentType: image.type,
+                            cacheControl: "0",
+                            upsert: false
+                        })
+                );
+
+                check(
+                    await db.from("chapter_pages").insert({
+                        chapter_id: chapterId,
+                        page_number: i,
+                        storage_path: path,
+                        width: canvas.width,
+                        height: canvas.height
+                    })
+                );
+
+            } finally {
+                canvas.width = 0;
+                canvas.height = 0;
+                page.cleanup();
+            }
+
+            $("progress").value =
+                Math.round(i / pdfDocument.numPages * 100);
+        }
+
+        saved = true;
+
+        message(
+            "Capítulo convertido y guardado correctamente como borrador.",
+            "success"
+        );
+
+    } catch (error) {
+
+        let cleanupError = false;
+
+        try {
+            if (attemptedPages.length) {
+                await removeFiles(PAGES_BUCKET, attemptedPages);
+            }
+
+            if (attemptedOriginal) {
+                await removeFiles(ORIGINAL_BUCKET, [originalPath]);
+            }
+
+            if (attemptedInsert) {
+                check(
+                    await db.from("chapters")
+                        .delete()
+                        .eq("id", chapterId)
+                        .eq("status", "draft")
+                );
+            }
+
+        } catch {
+            cleanupError = true;
+        }
+
+        message(
+            "Error: " + error.message +
+            (cleanupError
+                ? " No se completó la limpieza. Revisar borrador: " + chapterId
+                : ""),
+            "error"
+        );
+
+    } finally {
+
+        if (pdfDocument) {
+            try {
+                await pdfDocument.destroy();
+            } catch {}
+        }
+
+        setBusy(false);
+    }
+
+    if (saved) {
+        $("title").value = "";
+        $("pdf").value = "";
+
+        try {
+            await loadChapters();
+            await openPreview(chapterId, title);
+        } catch (error) {
+            message(
+                "El capítulo se guardó. Error de previsualización: " +
+                error.message,
+                "error"
+            );
+        }
+    }
+});
+
+async function openPreview(chapterId, title) {
+    resetPreview();
+
+    const request = previewRequest;
+
+    $("previewPanel").hidden = false;
+    $("previewTitle").textContent = title;
+    $("previewMessage").textContent = "Cargando páginas...";
+
+    const records = check(
+        await db.from("chapter_pages")
+            .select("page_number,storage_path")
+            .eq("chapter_id", chapterId)
+            .order("page_number")
+    );
+
+    if (request !== previewRequest) return;
+
+    pages = records;
+    pageIndex = 0;
+
+    if (!pages.length) {
+        $("previewMessage").textContent =
+            "Este capítulo todavía no tiene páginas.";
+        $("pageCounter").textContent = "0 / 0";
+        $("previous").disabled = true;
+        $("next").disabled = true;
+        return;
+    }
+
+    await showPage();
+}
+
+async function showPage() {
+
+    if (!pages.length) return;
+
+    const request = ++previewRequest;
+    const current = pages[pageIndex];
+
+    revokeImage();
+
+    $("previous").disabled = true;
+    $("next").disabled = true;
+    $("previewMessage").textContent = "Cargando página...";
+
+    try {
+        const blob = check(
+            await db.storage.from(PAGES_BUCKET)
+                .download(current.storage_path)
+        );
+
+        if (request !== previewRequest) return;
+
+        imageURL = URL.createObjectURL(blob);
+
+        $("pageImage").src = imageURL;
+        $("pageCounter").textContent =
+            `${pageIndex + 1} / ${pages.length}`;
+
+        $("previewMessage").textContent = "";
+
+    } catch (error) {
+        if (request === previewRequest) {
+            $("previewMessage").textContent =
+                "Error al cargar la página: " + error.message;
+        }
+    } finally {
+        if (request === previewRequest) {
+            $("previous").disabled = pageIndex === 0;
+            $("next").disabled = pageIndex === pages.length - 1;
+        }
+    }
+}
+
+$("previous").addEventListener("click", async () => {
+    if (pageIndex > 0) {
+        pageIndex--;
+        await showPage();
+    }
+});
+
+$("next").addEventListener("click", async () => {
+    if (pageIndex < pages.length - 1) {
+        pageIndex++;
+        await showPage();
+    }
+});
+
+$("comic").addEventListener("change", async () => {
+    try {
+        await loadChapters();
+    } catch (error) {
+        $("chapterList").textContent = error.message;
+    }
+});
+
+window.addEventListener("pagehide", revokeImage);
+
+initialize();
+
+</script>
+
+</body>
+</html>
