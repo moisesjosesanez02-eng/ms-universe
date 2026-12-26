@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión editorial | MS Universe</title>
+
+<style>
+:root {
+    --bg: #101016;
+    --panel: #191922;
+    --line: #343341;
+    --accent: #aaa0ff;
+    --text: #f6f5fa;
+    --muted: #a8a7b4;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    padding: 12px 5%;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+header img {
+    width: 120px;
+    height: 65px;
+    object-fit: contain;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+main {
+    max-width: 1300px;
+    margin: auto;
+    padding: 35px 5%;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+p, small {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button { cursor: pointer; }
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.primary {
+    background: var(--accent);
+    color: #101016;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-weight: bold;
+}
+
+.secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 15px;
+}
+
+.tabs, .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.tab.active {
+    background: var(--accent);
+    color: #101016;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.panel {
+    padding: 23px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+label {
+    display: block;
+    margin: 16px 0 7px;
+    font-size: 14px;
+}
+
+input, textarea, select {
+    width: 100%;
+    border: 1px solid var(--line);
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--bg);
+    color: white;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="checkbox"] {
+    width: auto;
+}
+
+input[type="file"]::file-selector-button {
+    background: var(--accent);
+    color: #101016;
+    border: none;
+    border-radius: 6px;
+    padding: 8px;
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.preview {
+    width: 100%;
+    height: 190px;
+    border: 1px dashed var(--line);
+    border-radius: 9px;
+    background: var(--bg);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    margin-top: 15px;
+    color: var(--muted);
+}
+
+.preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid var(--line);
+    padding: 15px 0;
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+.thumbnail {
+    width: 65px;
+    height: 85px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.item-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.item-info strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.badge {
+    display: inline-block;
+    border-radius: 5px;
+    background: #302a47;
+    color: #d8caff;
+    padding: 4px 8px;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.message {
+    font-size: 14px;
+    min-height: 20px;
+    margin: 15px 0;
+}
+
+.success { color: #92e5b8; }
+
+.error { color: #ff9191; }
+
+#accessGate {
+    max-width: 500px;
+    margin: 10vh auto;
+    padding: 25px;
+    background: var(--panel);
+    border-radius: 14px;
+}
+
+@media(max-width: 800px) {
+    .grid { grid-template-columns: 1fr; }
+    header { flex-wrap: wrap; }
+    main { padding: 25px 4%; }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+
+    <img src="assets/logo.png" alt="MS Universe">
+
+    <span>Gestión editorial</span>
+
+    <a href="admin.html">
+        Volver al administrador
+    </a>
+
+</header>
+
+<section id="accessGate">
+
+    <h2>Verificando acceso</h2>
+
+    <p id="accessMessage">
+        Comprobando los permisos administrativos...
+    </p>
+
+    <a href="admin.html">
+        Iniciar sesión como administrador
+    </a>
+
+</section>
+
+<main id="editorial" hidden>
+
+    <h1>Gestión editorial</h1>
+
+    <p>
+        Administra las obras originales
+        y los géneros de MS Universe.
+    </p>
+
+    <div class="tabs">
+
+        <button id="booksTab"
+                class="secondary tab active">
+            Cómics
+        </button>
+
+        <button id="genresTab"
+                class="secondary tab">
+            Géneros
+        </button>
+
+    </div>
+
+    <div id="globalMessage"
+         class="message"
+         role="status"></div>
+
+    <!-- Módulo de cómics -->
+
+    <section id="booksSection" class="grid">
+
+        <div class="panel">
+
+            <h2 id="bookFormTitle">Nuevo cómic</h2>
+
+            <form id="bookForm">
+
+                <label for="bookTitle">Título</label>
+
+                <input id="bookTitle"
+                       maxlength="180"
+                       required>
+
+                <label for="bookSlug">
+                    Identificador URL
+                </label>
+
+                <input id="bookSlug"
+                       pattern="[a-z0-9]+(-[a-z0-9]+)*"
+                       required>
+
+                <label for="bookAuthor">Autor</label>
+
+                <input id="bookAuthor">
+
+                <label for="bookDescription">
+                    Sinopsis
+                </label>
+
+                <textarea id="bookDescription">
+                </textarea>
+
+                <label for="bookCategory">
+                    Género
+                </label>
+
+                <select id="bookCategory" required>
+                </select>
+
+                <label for="bookAccess">
+                    Modalidad de acceso
+                </label>
+
+                <select id="bookAccess">
+
+                    <option value="free">
+                        Gratuito — acceso completo
+                    </option>
+
+                    <option value="standard">
+                        Estándar — 50% gratuito
+                    </option>
+
+                    <option value="premium">
+                        Premium — acceso de pago
+                    </option>
+
+                </select>
+
+                <label for="bookPrice">
+                    Precio en pesos colombianos
+                </label>
+
+                <input id="bookPrice"
+                       type="number"
+                       min="0"
+                       step="1"
+                       value="0"
+                       disabled>
+
+                <label>
+
+                    <input id="bookFeatured"
+                           type="checkbox">
+
+                    Destacar esta obra
+
+                </label>
+
+                <label for="bookCover">
+                    Portada del cómic
+                </label>
+
+                <div class="preview">
+
+                    <img id="coverPreview"
+                         alt="Vista previa de la portada"
+                         hidden>
+
+                    <span id="coverPlaceholder">
+                        Sin portada
+                    </span>
+
+                </div>
+
+                <br>
+
+                <input id="bookCover"
+                       type="file"
+                       accept="image/png,image/jpeg,image/webp">
+
+                <small>
+                    PNG, JPG o WebP. Máximo 10 MB.
+                </small>
+
+                <div class="actions">
+
+                    <button id="saveBook"
+                            class="primary"
+                            type="submit">
+                        Guardar cómic
+                    </button>
+
+                    <button id="cancelBook"
+                            class="secondary"
+                            type="button">
+                        Nuevo
+                    </button>
+
+                </div>
+
+                <div id="bookMessage"
+                     class="message"
+                     role="status"></div>
+
+            </form>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Mis cómics</h2>
+
+            <p>
+                Obras registradas en el catálogo editorial.
+            </p>
+
+            <input id="bookSearch"
+                   type="search"
+                   placeholder="Buscar por título...">
+
+            <div id="booksList"></div>
+
+        </div>
+
+    </section>
+
+    <!-- Módulo de géneros -->
+
+    <section id="genresSection"
+             class="grid"
+             hidden>
+
+        <div class="panel">
+
+            <h2 id="genreFormTitle">Nuevo género</h2>
+
+            <form id="genreForm">
+
+                <label for="genreName">
+                    Nombre del género
+                </label>
+
+                <input id="genreName" required>
+
+                <label for="genreSlug">
+                    Identificador URL
+                </label>
+
+                <input id="genreSlug"
+                       pattern="[a-z0-9]+(-[a-z0-9]+)*"
+                       required>
+
+                <label for="genreOrder">
+                    Orden de aparición
+                </label>
+
+                <input id="genreOrder"
+                       type="number"
+                       min="0"
+                       step="1"
+                       value="0">
+
+                <label>
+
+                    <input id="genreActive"
+                           type="checkbox"
+                           checked>
+
+                    Género activo
+
+                </label>
+
+                <label for="genreImage">
+                    Imagen representativa
+                </label>
+
+                <div class="preview">
+
+                    <img id="genrePreview"
+                         alt="Vista previa del género"
+                         hidden>
+
+                    <span id="genrePlaceholder">
+                        Sin imagen personalizada
+                    </span>
+
+                </div>
+
+                <br>
+
+                <input id="genreImage"
+                       type="file"
+                       accept="image/png,image/jpeg,image/webp">
+
+                <div class="actions">
+
+                    <button id="saveGenre"
+                            class="primary"
+                            type="submit">
+                        Guardar género
+                    </button>
+
+                    <button id="cancelGenre"
+                            class="secondary"
+                            type="button">
+                        Nuevo
+                    </button>
+
+                </div>
+
+                <div id="genreMessage"
+                     class="message"
+                     role="status"></div>
+
+            </form>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Géneros registrados</h2>
+
+            <div id="genresList"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="config.js"></script>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const BUCKET = "ms-public-assets";
+
+const TYPES = {
+    "image/png": "png",
+    "image/jpeg": "jpg",
+    "image/webp": "webp"
+};
+
+let client;
+let comics = [];
+let categories = [];
+let editingBook = null;
+let editingGenre = null;
+
+const previews = {};
+
+function showMessage(id, text, type = "") {
+
+    $(id).textContent = text;
+
+    $(id).className = "message " + type;
+
+}
+
+function slugify(text) {
+
+    return text
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+
+}
+
+function validateImage(file) {
+
+    if (!file) return;
+
+    if (!TYPES[file.type]) {
+
+        throw new Error(
+            "Utiliza una imagen PNG, JPG o WebP."
+        );
+
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+
+        throw new Error(
+            "La imagen no puede superar 10 MB."
+        );
+
+    }
+
+}
+
+function safeImage(value) {
+
+    if (!value) return "";
+
+    try {
+
+        const url = new URL(
+            value,
+            location.href
+        );
+
+        const storageOrigin =
+            new URL(MS_CONFIG.supabaseUrl).origin;
+
+        if (
+            url.protocol === "https:" &&
+            (
+                url.origin === storageOrigin ||
+                url.origin === location.origin
+            )
+        ) {
+            return url.href;
+        }
+
+    } catch (error) {
+
+        return "";
+
+    }
+
+    return "";
+
+}
+
+function setPreview(id, placeholder, url) {
+
+    if (previews[id]) {
+
+        URL.revokeObjectURL(previews[id]);
+
+        delete previews[id];
+
+    }
+
+    $(id).hidden = !url;
+
+    $(placeholder).hidden = !!url;
+
+    if (url) {
+
+        $(id).src = url;
+
+    } else {
+
+        $(id).removeAttribute("src");
+
+    }
+
+}
+
+function selectImage(
+    input, preview, placeholder, messageId
+) {
+
+    const file = $(input).files[0];
+
+    if (!file) return;
+
+    try {
+
+        validateImage(file);
+
+        if (previews[preview]) {
+
+            URL.revokeObjectURL(
+                previews[preview]
+            );
+
+        }
+
+        previews[preview] =
+            URL.createObjectURL(file);
+
+        $(preview).src = previews[preview];
+
+        $(preview).hidden = false;
+
+        $(placeholder).hidden = true;
+
+    } catch (error) {
+
+        $(input).value = "";
+
+        const oldUrl = input === "bookCover"
+            ? editingBook?.cover_url
+            : editingGenre?.image_url;
+
+        setPreview(
+            preview,
+            placeholder,
+            safeImage(oldUrl)
+        );
+
+        showMessage(
+            messageId,
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+async function uploadImage(file, folder) {
+
+    validateImage(file);
+
+    const path =
+        folder + "/" +
+        crypto.randomUUID() +
+        "." + TYPES[file.type];
+
+    const { data, error } =
+        await client
+            .storage
+            .from(BUCKET)
+            .upload(path, file, {
+                cacheControl: "3600",
+                contentType: file.type,
+                upsert: false
+            });
+
+    if (error) throw error;
+
+    return client
+        .storage
+        .from(BUCKET)
+        .getPublicUrl(data.path)
+        .data.publicUrl;
+
+}
+
+function accessLabel(type) {
+
+    return {
+        free: "Gratuito",
+        standard: "Estándar",
+        premium: "Premium"
+    }[type] || type;
+
+}
+
+function makeThumbnail(url, label) {
+
+    const box = document.createElement("div");
+
+    box.className = "thumbnail";
+
+    const imageUrl = safeImage(url);
+
+    if (imageUrl) {
+
+        const img = document.createElement("img");
+
+        img.src = imageUrl;
+
+        img.alt = label;
+
+        box.append(img);
+
+    } else {
+
+        box.textContent = "Sin imagen";
+
+    }
+
+    return box;
+
+}
+
+function makeItem({
+    title, detail, badge, image, onEdit
+}) {
+
+    const row = document.createElement("div");
+
+    row.className = "item";
+
+    row.append(
+        makeThumbnail(image, title)
+    );
+
+    const info = document.createElement("div");
+
+    info.className = "item-info";
+
+    const name = document.createElement("strong");
+
+    name.textContent = title;
+
+    const description = document.createElement("small");
+
+    description.textContent = detail;
+
+    const status = document.createElement("span");
+
+    status.className = "badge";
+
+    status.textContent = badge;
+
+    info.append(name, description, status);
+
+    const button = document.createElement("button");
+
+    button.className = "secondary";
+
+    button.textContent = "Editar";
+
+    button.onclick = onEdit;
+
+    row.append(info, button);
+
+    return row;
+
+}
+
+function populateCategories() {
+
+    const previous = $("bookCategory").value;
+
+    $("bookCategory").replaceChildren();
+
+    const placeholder =
+        document.createElement("option");
+
+    placeholder.value = "";
+
+    placeholder.textContent = "Selecciona un género";
+
+    $("bookCategory").append(placeholder);
+
+    categories.forEach(category => {
+
+        const option =
+            document.createElement("option");
+
+        option.value = category.id;
+
+        option.textContent =
+            category.name +
+            (category.active ? "" : " (inactivo)");
+
+        $("bookCategory").append(option);
+
+    });
+
+    $("bookCategory").value = previous;
+
+}
+
+function renderComics() {
+
+    const list = $("booksList");
+
+    list.replaceChildren();
+
+    const query =
+        $("bookSearch").value.toLowerCase().trim();
+
+    const filtered = comics.filter(comic =>
+        comic.title.toLowerCase().includes(query)
+    );
+
+    if (!filtered.length) {
+
+        const p = document.createElement("p");
+
+        p.textContent =
+            "No hay cómics para mostrar.";
+
+        list.append(p);
+
+        return;
+
+    }
+
+    filtered.forEach(comic => {
+
+        const category = categories.find(
+            c => c.id === comic.category_id
+        );
+
+        const price =
+            new Intl.NumberFormat("es-CO", {
+                style: "currency",
+                currency: "COP",
+                maximumFractionDigits: 0
+            }).format(comic.price_cop || 0);
+
+        list.append(
+            makeItem({
+
+                title: comic.title,
+
+                detail:
+                    (category?.name || "Sin género") +
+                    " · " +
+                    accessLabel(comic.access_type) +
+                    " · " + price,
+
+                badge: comic.status === "published"
+                    ? "Publicado"
+                    : "Borrador",
+
+                image: comic.cover_url,
+
+                onEdit: () => editBook(comic)
+
+            })
+        );
+
+    });
+
+}
+
+function renderGenres() {
+
+    const list = $("genresList");
+
+    list.replaceChildren();
+
+    categories.forEach(category => {
+
+        list.append(
+            makeItem({
+
+                title: category.name,
+
+                detail:
+                    "Orden: " + category.sort_order,
+
+                badge: category.active
+                    ? "Activo"
+                    : "Inactivo",
+
+                image: category.image_url,
+
+                onEdit: () => editGenre(category)
+
+            })
+        );
+
+    });
+
+    if (!categories.length) {
+
+        const p = document.createElement("p");
+
+        p.textContent = "No hay géneros registrados.";
+
+        list.append(p);
+
+    }
+
+}
+
+async function refreshData() {
+
+    const [booksResult, genresResult] =
+        await Promise.all([
+
+            client
+                .from("comics")
+                .select("*")
+                .order("created_at", {
+                    ascending: false
+                }),
+
+            client
+                .from("categories")
+                .select("*")
+                .order("sort_order")
+
+        ]);
+
+    if (booksResult.error) {
+
+        throw booksResult.error;
+
+    }
+
+    if (genresResult.error) {
+
+        throw genresResult.error;
+
+    }
+
+    comics = booksResult.data || [];
+
+    categories = genresResult.data || [];
+
+    populateCategories();
+
+    renderComics();
+
+    renderGenres();
+
+}
+
+function updatePrice() {
+
+    const isFree =
+        $("bookAccess").value === "free";
+
+    $("bookPrice").disabled = isFree;
+
+    if (isFree) {
+
+        $("bookPrice").value = 0;
+
+    }
+
+}
+
+function clearBook() {
+
+    editingBook = null;
+
+    $("bookForm").reset();
+
+    $("bookFormTitle").textContent =
+        "Nuevo cómic";
+
+    setPreview(
+        "coverPreview",
+        "coverPlaceholder",
+        ""
+    );
+
+    updatePrice();
+
+}
+
+function editBook(comic) {
+
+    editingBook = comic;
+
+    $("bookFormTitle").textContent =
+        "Editar cómic";
+
+    $("bookTitle").value = comic.title;
+
+    $("bookSlug").value = comic.slug;
+
+    $("bookAuthor").value = comic.author || "";
+
+    $("bookDescription").value =
+        comic.description || "";
+
+    $("bookCategory").value =
+        comic.category_id || "";
+
+    $("bookAccess").value =
+        comic.access_type;
+
+    $("bookPrice").value =
+        comic.price_cop || 0;
+
+    $("bookFeatured").checked =
+        !!comic.featured;
+
+    $("bookCover").value = "";
+
+    setPreview(
+        "coverPreview",
+        "coverPlaceholder",
+        safeImage(comic.cover_url)
+    );
+
+    updatePrice();
+
+    $("bookFormTitle").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+function clearGenre() {
+
+    editingGenre = null;
+
+    $("genreForm").reset();
+
+    $("genreFormTitle").textContent =
+        "Nuevo género";
+
+    setPreview(
+        "genrePreview",
+        "genrePlaceholder",
+        ""
+    );
+
+}
+
+function editGenre(category) {
+
+    editingGenre = category;
+
+    $("genreFormTitle").textContent =
+        "Editar género";
+
+    $("genreName").value =
+        category.name;
+
+    $("genreSlug").value =
+        category.slug;
+
+    $("genreOrder").value =
+        category.sort_order;
+
+    $("genreActive").checked =
+        !!category.active;
+
+    $("genreImage").value = "";
+
+    setPreview(
+        "genrePreview",
+        "genrePlaceholder",
+        safeImage(category.image_url)
+    );
+
+}
+
+$("bookTitle").addEventListener("input", () => {
+
+    if (!editingBook) {
+
+        $("bookSlug").value =
+            slugify($("bookTitle").value);
+
+    }
+
+});
+
+$("genreName").addEventListener("input", () => {
+
+    if (!editingGenre) {
+
+        $("genreSlug").value =
+            slugify($("genreName").value);
+
+    }
+
+});
+
+$("bookAccess").onchange = updatePrice;
+
+$("bookSearch").oninput = renderComics;
+
+$("cancelBook").onclick = clearBook;
+
+$("cancelGenre").onclick = clearGenre;
+
+$("bookCover").onchange = () => {
+
+    selectImage(
+        "bookCover",
+        "coverPreview",
+        "coverPlaceholder",
+        "bookMessage"
+    );
+
+};
+
+$("genreImage").onchange = () => {
+
+    selectImage(
+        "genreImage",
+        "genrePreview",
+        "genrePlaceholder",
+        "genreMessage"
+    );
+
+};
+
+$("booksTab").onclick = () => {
+
+    $("booksSection").hidden = false;
+
+    $("genresSection").hidden = true;
+
+    $("booksTab").classList.add("active");
+
+    $("genresTab").classList.remove("active");
+
+};
+
+$("genresTab").onclick = () => {
+
+    $("booksSection").hidden = true;
+
+    $("genresSection").hidden = false;
+
+    $("genresTab").classList.add("active");
+
+    $("booksTab").classList.remove("active");
+
+};
+
+$("bookForm").addEventListener(
+    "submit",
+    async event => {
+
+        event.preventDefault();
+
+        $("saveBook").disabled = true;
+
+        try {
+
+            const access = $("bookAccess").value;
+
+            const price = access === "free"
+                ? 0
+                : Number($("bookPrice").value);
+
+            if (
+                !Number.isSafeInteger(price) ||
+                price < 0 ||
+                price > 2147483647
+            ) {
+
+                throw new Error(
+                    "Introduce un precio válido."
+                );
+
+            }
+
+            if (access !== "free" && price <= 0) {
+
+                throw new Error(
+                    "Las obras de pago deben tener un precio mayor que cero."
+                );
+
+            }
+
+            let coverUrl =
+                editingBook?.cover_url || null;
+
+            const file =
+                $("bookCover").files[0];
+
+            if (file) {
+
+                showMessage(
+                    "bookMessage",
+                    "Subiendo portada..."
+                );
+
+                coverUrl =
+                    await uploadImage(file, "covers");
+
+            }
+
+            const payload = {
+
+                title: $("bookTitle").value.trim(),
+
+                slug: $("bookSlug").value.trim(),
+
+                author: $("bookAuthor").value.trim(),
+
+                description: $("bookDescription").value.trim(),
+
+                category_id: $("bookCategory").value,
+
+                access_type: access,
+
+                price_cop: price,
+
+                featured: $("bookFeatured").checked,
+
+                cover_url: coverUrl
+
+            };
+
+            let result;
+
+            if (editingBook) {
+
+                result = await client
+                    .from("comics")
+                    .update(payload)
+                    .eq("id", editingBook.id)
+                    .select("id")
+                    .single();
+
+            } else {
+
+                result = await client
+                    .from("comics")
+                    .insert({
+                        ...payload,
+                        status: "draft"
+                    })
+                    .select("id")
+                    .single();
+
+            }
+
+            if (result.error) {
+
+                throw result.error;
+
+            }
+
+            clearBook();
+
+            await refreshData();
+
+            showMessage(
+                "bookMessage",
+                "Cómic guardado correctamente.",
+                "success"
+            );
+
+        } catch (error) {
+
+            showMessage(
+                "bookMessage",
+                error.message ||
+                "No se pudo guardar el cómic.",
+                "error"
+            );
+
+        } finally {
+
+            $("saveBook").disabled = false;
+
+        }
+
+    }
+);
+
+$("genreForm").addEventListener(
+    "submit",
+    async event => {
+
+        event.preventDefault();
+
+        $("saveGenre").disabled = true;
+
+        try {
+
+            let imageUrl =
+                editingGenre?.image_url || null;
+
+            const file =
+                $("genreImage").files[0];
+
+            if (file) {
+
+                imageUrl =
+                    await uploadImage(
+                        file,
+                        "categories"
+                    );
+
+            }
+
+            const order =
+                Number($("genreOrder").value);
+
+            if (
+                !Number.isInteger(order) ||
+                order < 0 ||
+                order > 2147483647
+            ) {
+
+                throw new Error(
+                    "El orden debe ser un número entero válido."
+                );
+
+            }
+
+            const payload = {
+
+                name: $("genreName").value.trim(),
+
+                slug: $("genreSlug").value.trim(),
+
+                sort_order: order,
+
+                active: $("genreActive").checked,
+
+                image_url: imageUrl
+
+            };
+
+            let result;
+
+            if (editingGenre) {
+
+                result = await client
+                    .from("categories")
+                    .update(payload)
+                    .eq("id", editingGenre.id)
+                    .select("id")
+                    .single();
+
+            } else {
+
+                result = await client
+                    .from("categories")
+                    .insert(payload)
+                    .select("id")
+                    .single();
+
+            }
+
+            if (result.error) {
+
+                throw result.error;
+
+            }
+
+            clearGenre();
+
+            await refreshData();
+
+            showMessage(
+                "genreMessage",
+                "Género guardado correctamente.",
+                "success"
+            );
+
+        } catch (error) {
+
+            showMessage(
+                "genreMessage",
+                error.message ||
+                "No se pudo guardar el género.",
+                "error"
+            );
+
+        } finally {
+
+            $("saveGenre").disabled = false;
+
+        }
+
+    }
+);
+
+async function initialize() {
+
+    try {
+
+        if (
+            !window.MS_CONFIG ||
+            !window.supabase
+        ) {
+
+            throw new Error(
+                "Configuración de conexión incompleta."
+            );
+
+        }
+
+        client = window.supabase.createClient(
+            MS_CONFIG.supabaseUrl,
+            MS_CONFIG.supabaseKey
+        );
+
+        const { data, error } =
+            await client.auth.getUser();
+
+        if (error || !data.user) {
+
+            $("accessMessage").textContent =
+                "Debes iniciar sesión en el administrador.";
+
+            return;
+
+        }
+
+        const permission =
+            await client.rpc("is_admin");
+
+        if (
+            permission.error ||
+            permission.data !== true
+        ) {
+
+            $("accessMessage").textContent =
+                "No tienes permisos para gestionar obras.";
+
+            return;
+
+        }
+
+        await refreshData();
+
+        $("accessGate").hidden = true;
+
+        $("editorial").hidden = false;
+
+    } catch (error) {
+
+        $("accessMessage").textContent =
+            error.message ||
+            "No se pudo conectar con Supabase.";
+
+    }
+
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
